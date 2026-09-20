@@ -1,0 +1,22 @@
+[Unit]
+Description=CalebReview Lead Intelligence Dashboard (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=caleb
+Group=caleb
+WorkingDirectory=/home/caleb/caleb-lead-dashboard
+EnvironmentFile=/home/caleb/caleb-lead-dashboard/.env.local
+ExecStart=/usr/bin/npx next start -p 3000 -H 127.0.0.1
+
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/caleb/caleb-lead-dashboard
+
+[Install]
+WantedBy=multi-user.target
